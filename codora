@@ -1,0 +1,430 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Home, MessageCircle, Bug, Trophy, BookOpen, Zap, 
+  Star, Code, Target, TrendingUp, Play, Clock, 
+  ChevronRight, Award, Users, Brain, Mic, Volume2,
+  CheckCircle, XCircle, AlertTriangle, Send, User,
+  Settings, Menu, X, Badge, Flame, Heart
+} from 'lucide-react';
+
+const Codora = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [userStats, setUserStats] = useState({
+    level: 12,
+    xp: 2847,
+    streak: 15,
+    completedChallenges: 43,
+    totalHours: 127,
+    badges: 18
+  });
+
+  const [chatMessages, setChatMessages] = useState([
+    { id: 1, sender: 'ai', text: 'Hello! I\'m your AI coding mentor. How can I help you learn today?', time: '10:30 AM' }
+  ]);
+
+  const [achievements, setAchievements] = useState([
+    { id: 1, name: 'First Steps', description: 'Complete your first challenge', tier: 'Common', unlocked: true, icon: '🏆' },
+    { id: 2, name: 'Streak Master', description: '7-day coding streak', tier: 'Rare', unlocked: true, icon: '🔥' },
+    { id: 3, name: 'Bug Hunter', description: 'Debug 10 code snippets', tier: 'Epic', unlocked: true, icon: '🐛' },
+    { id: 4, name: 'Code Wizard', description: 'Master 3 programming languages', tier: 'Legendary', unlocked: false, icon: '🧙‍♂️' },
+    { id: 5, name: 'Algorithm Master', description: 'Solve 50 algorithm challenges', tier: 'Mythic', unlocked: false, icon: '⚡' }
+  ]);
+
+  const challenges = [
+    { id: 1, title: 'Array Basics', difficulty: 'Beginner', xp: 50, concept: 'Arrays', completed: true },
+    { id: 2, title: 'Loop Mastery', difficulty: 'Beginner', xp: 75, concept: 'Loops', completed: true },
+    { id: 3, title: 'Function Power', difficulty: 'Intermediate', xp: 100, concept: 'Functions', completed: false },
+    { id: 4, title: 'Object Oriented', difficulty: 'Advanced', xp: 150, concept: 'OOP', completed: false }
+  ];
+
+  const tutorials = [
+    { id: 1, title: 'JavaScript Fundamentals', progress: 85, lessons: 12, completed: 10 },
+    { id: 2, title: 'Python Basics', progress: 60, lessons: 15, completed: 9 },
+    { id: 3, title: 'React Components', progress: 30, lessons: 20, completed: 6 }
+  ];
+
+  const getTierColor = (tier) => {
+    const colors = {
+      'Common': 'text-gray-600',
+      'Rare': 'text-blue-600',
+      'Epic': 'text-purple-600',
+      'Legendary': 'text-yellow-600',
+      'Mythic': 'text-red-600'
+    };
+    return colors[tier] || 'text-gray-600';
+  };
+
+  const getTierBg = (tier) => {
+    const colors = {
+      'Common': 'bg-gray-100',
+      'Rare': 'bg-blue-100',
+      'Epic': 'bg-purple-100',
+      'Legendary': 'bg-yellow-100',
+      'Mythic': 'bg-red-100'
+    };
+    return colors[tier] || 'bg-gray-100';
+  };
+
+  const HomeTab = () => (
+    <div className="space-y-8 pb-24">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-3xl p-8 text-white">
+        <div className="absolute inset-0 bg-black/10 backdrop-blur-sm"></div>
+        <div className="relative z-10">
+          <h1 className="text-4xl font-bold mb-2">Welcome back, Coder! 👨‍💻</h1>
+          <p className="text-blue-100 mb-6">Level up your coding skills with AI-powered mentorship</p>
+          <div className="flex gap-4">
+            <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4 flex-1">
+              <div className="flex items-center gap-2 mb-2">
+                <Flame className="w-5 h-5 text-orange-300" />
+                <span className="text-sm font-medium">Current Streak</span>
+              </div>
+              <p className="text-2xl font-bold">{userStats.streak} days</p>
+            </div>
+            <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4 flex-1">
+              <div className="flex items-center gap-2 mb-2">
+                <Star className="w-5 h-5 text-yellow-300" />
+                <span className="text-sm font-medium">XP Points</span>
+              </div>
+              <p className="text-2xl font-bold">{userStats.xp.toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="grid grid-cols-2 gap-4">
+        <div className="bg-white/60 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-blue-500 rounded-xl flex items-center justify-center">
+              <Trophy className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600">Level</p>
+              <p className="text-xl font-bold text-gray-800">{userStats.level}</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white/60 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-500 rounded-xl flex items-center justify-center">
+              <Target className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600">Challenges</p>
+              <p className="text-xl font-bold text-gray-800">{userStats.completedChallenges}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Feature Cards */}
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">Explore Features</h2>
+        <div className="grid gap-4">
+          {[
+            { 
+              icon: MessageCircle, 
+              title: 'AI Chat Mentor', 
+              desc: 'Get instant help with coding questions',
+              gradient: 'from-blue-500 to-cyan-500',
+              action: () => setActiveTab('chat')
+            },
+            { 
+              icon: Bug, 
+              title: 'Smart Debugger', 
+              desc: 'Analyze and fix code issues',
+              gradient: 'from-red-500 to-pink-500',
+              action: () => setActiveTab('debugger')
+            },
+            { 
+              icon: Zap, 
+              title: 'Coding Challenges', 
+              desc: 'Practice with interactive problems',
+              gradient: 'from-yellow-500 to-orange-500',
+              action: () => setActiveTab('challenges')
+            },
+            { 
+              icon: BookOpen, 
+              title: 'Guided Tutorials', 
+              desc: 'Learn step-by-step with structured lessons',
+              gradient: 'from-green-500 to-teal-500',
+              action: () => setActiveTab('tutorials')
+            }
+          ].map((feature, index) => (
+            <div 
+              key={index}
+              onClick={feature.action}
+              className="bg-white/60 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer hover:scale-105"
+            >
+              <div className="flex items-center gap-4">
+                <div className={`w-12 h-12 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center shadow-lg`}>
+                  <feature.icon className="w-6 h-6 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-800">{feature.title}</h3>
+                  <p className="text-sm text-gray-600">{feature.desc}</p>
+                </div>
+                <ChevronRight className="w-6 h-6 text-gray-400" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const ChatTab = () => {
+    const [message, setMessage] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+
+    const sendMessage = () => {
+      if (!message.trim()) return;
+      
+      setChatMessages(prev => [...prev, {
+        id: Date.now(),
+        sender: 'user',
+        text: message,
+        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+      }]);
+      setMessage('');
+      setIsTyping(true);
+      
+      setTimeout(() => {
+        setIsTyping(false);
+        setChatMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          sender: 'ai',
+          text: 'Great question! Let me help you understand this concept better. Here\'s a step-by-step explanation...',
+          time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        }]);
+      }, 2000);
+    };
+
+    return (
+      <div className="flex flex-col h-[calc(100vh-8rem)] pb-24">
+        <div className="bg-white/60 backdrop-blur-xl border border-white/20 rounded-t-2xl p-4 shadow-xl">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+              <Brain className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h2 className="font-bold text-gray-800">AI Code Mentor</h2>
+              <p className="text-sm text-green-600 flex items-center gap-1">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                Online & Ready to Help
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 bg-white/40 backdrop-blur-xl border-x border-white/20 p-4 overflow-y-auto space-y-4">
+          {chatMessages.map(msg => (
+            <div key={msg.id} className={`flex gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                msg.sender === 'ai' 
+                  ? 'bg-gradient-to-br from-blue-500 to-purple-500' 
+                  : 'bg-gradient-to-br from-green-500 to-teal-500'
+              }`}>
+                {msg.sender === 'ai' ? <Brain className="w-4 h-4 text-white" /> : <User className="w-4 h-4 text-white" />}
+              </div>
+              <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-2xl ${
+                msg.sender === 'user' 
+                  ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ml-auto' 
+                  : 'bg-white/80 backdrop-blur-sm text-gray-800'
+              }`}>
+                <p className="text-sm">{msg.text}</p>
+                <p className={`text-xs mt-1 ${msg.sender === 'user' ? 'text-blue-100' : 'text-gray-500'}`}>
+                  {msg.time}
+                </p>
+              </div>
+            </div>
+          ))}
+          
+          {isTyping && (
+            <div className="flex gap-3">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-500">
+                <Brain className="w-4 h-4 text-white" />
+              </div>
+              <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl">
+                <div className="flex gap-1">
+                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="bg-white/60 backdrop-blur-xl border border-white/20 rounded-b-2xl p-4 shadow-xl">
+          <div className="flex gap-2 mb-3">
+            {['Debug this code', 'Explain concepts', 'Best practices'].map(shortcut => (
+              <button 
+                key={shortcut}
+                onClick={() => setMessage(shortcut)}
+                className="px-3 py-1 bg-white/50 rounded-full text-xs text-gray-600 hover:bg-white/70 transition-colors"
+              >
+                {shortcut}
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+              placeholder="Ask me anything about coding..."
+              className="flex-1 px-4 py-2 bg-white/50 border border-white/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button 
+              onClick={sendMessage}
+              className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white hover:scale-105 transition-transform"
+            >
+              <Send className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const ChallengesTab = () => (
+    <div className="space-y-6 pb-24">
+      <div className="bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl p-6 text-white">
+        <h2 className="text-2xl font-bold mb-2">Coding Challenges 🧩</h2>
+        <p className="text-purple-100 mb-4">Level up your skills with interactive coding problems</p>
+        <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+          <div className="flex justify-between items-center mb-2">
+            <span className="text-sm font-medium">Progress to Next Level</span>
+            <span className="text-sm">{userStats.xp % 1000}/1000 XP</span>
+          </div>
+          <div className="w-full bg-white/30 rounded-full h-2">
+            <div 
+              className="bg-gradient-to-r from-yellow-400 to-orange-400 h-2 rounded-full transition-all duration-500"
+              style={{ width: `${(userStats.xp % 1000) / 10}%` }}
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-4">
+        {challenges.map((challenge) => (
+          <div 
+            key={challenge.id} 
+            className={`bg-white/60 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl transition-all hover:scale-105 cursor-pointer ${
+              challenge.completed ? 'opacity-75' : ''
+            }`}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                  challenge.completed 
+                    ? 'bg-green-100 text-green-600' 
+                    : challenge.difficulty === 'Beginner' 
+                      ? 'bg-green-100 text-green-600'
+                      : challenge.difficulty === 'Intermediate'
+                        ? 'bg-yellow-100 text-yellow-600'
+                        : 'bg-red-100 text-red-600'
+                }`}>
+                  {challenge.completed ? <CheckCircle className="w-5 h-5" /> : <Code className="w-5 h-5" />}
+                </div>
+                <div>
+                  <h3 className="font-bold text-gray-800">{challenge.title}</h3>
+                  <p className="text-sm text-gray-600">{challenge.concept} • {challenge.difficulty}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="text-lg font-bold text-purple-600">+{challenge.xp} XP</p>
+                {challenge.completed && <p className="text-xs text-green-600">✓ Completed</p>}
+              </div>
+            </div>
+            
+            <button className={`w-full py-2 px-4 rounded-xl font-semibold transition-all ${
+              challenge.completed 
+                ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                : 'bg-gradient-to-br from-purple-500 to-blue-500 text-white hover:scale-105'
+            }`}>
+              {challenge.completed ? '✓ Completed' : '🚀 Start Challenge'}
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderActiveTab = () => {
+    switch(activeTab) {
+      case 'home': return <HomeTab />;
+      case 'chat': return <ChatTab />;
+      case 'challenges': return <ChallengesTab />;
+      default: return <HomeTab />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      {/* Header */}
+      <div className="bg-white/80 backdrop-blur-xl border-b border-white/20 sticky top-0 z-50">
+        <div className="max-w-md mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center">
+                <Code className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  Codora
+                </h1>
+                <p className="text-xs text-gray-500">AI Code Mentor</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 px-3 py-1 rounded-full">
+                <Flame className="w-4 h-4 text-white" />
+                <span className="text-sm font-bold text-white">{userStats.streak}</span>
+              </div>
+              <button className="w-8 h-8 bg-white/50 rounded-full flex items-center justify-center">
+                <Settings className="w-4 h-4 text-gray-600" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-md mx-auto px-4 py-6">
+        {renderActiveTab()}
+      </div>
+
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-t border-white/20">
+        <div className="max-w-md mx-auto px-4 py-2">
+          <div className="flex justify-around">
+            {[
+              { id: 'home', icon: Home, label: 'Home' },
+              { id: 'chat', icon: MessageCircle, label: 'Chat' },
+              { id: 'challenges', icon: Zap, label: 'Challenges' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex flex-col items-center gap-1 py-2 px-3 rounded-xl transition-all ${
+                  activeTab === tab.id 
+                    ? 'bg-gradient-to-br from-blue-500 to-purple-500 text-white transform scale-105' 
+                    : 'text-gray-600 hover:bg-white/50'
+                }`}
+              >
+                <tab.icon className="w-5 h-5" />
+                <span className="text-xs font-medium">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Codora;
